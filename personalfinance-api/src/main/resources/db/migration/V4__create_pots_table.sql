@@ -1,0 +1,14 @@
+CREATE TABLE pots (
+    id CHAR(36) NOT NULL PRIMARY KEY,
+    user_id CHAR(36) NOT NULL,
+    name VARCHAR(150) NOT NULL,
+    target_amount DECIMAL(19,2) NOT NULL,
+    current_amount DECIMAL(19,2) NOT NULL DEFAULT 0,
+    theme_color VARCHAR(30) NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_pots_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE INDEX idx_pots_user_id ON pots(user_id);
+

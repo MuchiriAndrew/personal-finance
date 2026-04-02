@@ -2,7 +2,7 @@
 
 ## Goal
 
-Build the backend first for a personal finance application using Spring Boot, PostgreSQL, JPA, Spring Security, and JWT authentication.
+Build the backend first for a personal finance application using Spring Boot, MySQL, JPA, Spring Security, and JWT authentication.
 
 The frontend screenshots show a product with:
 
@@ -179,7 +179,7 @@ src/main/java/com/personalfinance/
 
 ## Dependencies We Should Add Or Change
 
-The API scaffold currently includes MySQL, but the target stack is PostgreSQL. We should align the project before implementation.
+The API scaffold already includes MySQL, which matches the database we want for this project. We should keep that and add the remaining backend dependencies needed for security and maintainability.
 
 ### Keep
 
@@ -190,16 +190,18 @@ The API scaffold currently includes MySQL, but the target stack is PostgreSQL. W
 
 - Spring Security
 - Spring Validation
-- PostgreSQL driver
 - Flyway for database migrations
 - JWT library
 - Lombok if you want less boilerplate
 - Spring Boot Actuator optionally
 
+### Keep / Confirm
+
+- MySQL driver
+
 ### Remove / Replace
 
-- remove MySQL driver
-- add PostgreSQL driver instead
+- no PostgreSQL driver is needed
 
 ## Domain Model
 
@@ -456,9 +458,17 @@ Protected:
 
 ## Database Notes
 
-### PostgreSQL
+### MySQL
 
-Use PostgreSQL for the app database.
+Use MySQL 8+ for the app database.
+
+Recommended setup notes:
+
+- use `utf8mb4` character set
+- use InnoDB tables
+- store money as `DECIMAL` via JPA `BigDecimal`
+- keep timestamps in UTC
+- if we use UUIDs, we can start with `CHAR(36)` for readability and later optimize to `BINARY(16)` if needed
 
 ### Flyway migrations
 
@@ -755,7 +765,7 @@ Return a consistent error response shape:
 
 ### Phase 0. Foundation
 
-- switch database dependency from MySQL to PostgreSQL
+- keep MySQL as the database dependency
 - add security, validation, JWT, and Flyway dependencies
 - create base package structure
 - configure `application.properties`
@@ -846,15 +856,15 @@ To keep the first version focused and realistic:
 
 - `personalfinance-api` is currently a clean Spring Boot scaffold
 - `application.properties` is almost empty right now
-- the generated API dependency list currently uses MySQL, which does not match the target PostgreSQL stack
+- the generated API dependency list already uses MySQL, which matches the target database choice
 - `personalfinance-client` is also essentially blank, which is fine because we are intentionally going backend-first
 
 ## Recommended Next Step
 
 Before writing business code, the best next backend task is:
 
-1. align `pom.xml` with PostgreSQL, Security, Validation, Flyway, and JWT dependencies
+1. align `pom.xml` with MySQL, Security, Validation, Flyway, and JWT dependencies
 2. create the package structure for `auth`, `transaction`, `budget`, `pot`, `recurringbill`, `dashboard`, `security`, and `common`
-3. configure PostgreSQL connection properties and the first Flyway migration for `users`
+3. configure MySQL connection properties and the first Flyway migration for `users`
 
 Once that is done, we should implement authentication first and verify it in Postman before touching any finance module.

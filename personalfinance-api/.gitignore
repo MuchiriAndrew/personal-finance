@@ -31,3 +31,11 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Local environment variables
+.env
+
+# Local Postman sync state
+.postman.collection.uid
+
+docs
